@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>cURL2Java — cURL 自动转 Java 接口代码工具</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="topbar">
+    <div class="brand">
+        <span class="logo">c2J</span>
+        <div>
+            <h1>cURL2Java</h1>
+            <p class="subtitle">Spring Boot · JDK 25 · 多客户端代码生成 · 三层准确性实测校验</p>
+        </div>
+    </div>
+    <div class="topbar-badges">
+        <span class="badge" id="runtimeBadge">JDK 25</span>
+        <a class="badge badge-link" href="/api/v1/capabilities" target="_blank">API Capabilities</a>
+    </div>
+</header>
+
+<main class="workspace">
+    <section class="panel input-panel">
+        <div class="panel-header">
+            <h2>1. 输入 cURL 命令</h2>
+            <div class="sample-bar" id="sampleBar"></div>
+        </div>
+
+        <textarea id="curlInput" spellcheck="false"
+                  placeholder="在此粘贴 cURL 命令（支持 Linux/macOS Bash、ANSI-C $'...' 及 Windows CMD ^ 续行）..."></textarea>
+
+        <div class="config-grid">
+            <div class="field">
+                <label for="clientType">目标 HTTP 客户端</label>
+                <select id="clientType"></select>
+            </div>
+            <div class="field">
+                <label for="packageName">包名（Package）</label>
+                <input id="packageName" type="text" value="com.example.client" placeholder="com.example.client">
+            </div>
+            <div class="field">
+                <label for="className">类名（留空自动推导）</label>
+                <input id="className" type="text" placeholder="如 OrderApiClient">
+            </div>
+            <div class="field">
+                <label for="methodName">方法名（留空自动推导）</label>
+                <input id="methodName" type="text" placeholder="如 createOrder">
+            </div>
+        </div>
+
+        <div class="toggle-row">
+            <label class="checkbox"><input type="checkbox" id="includeComments" checked> 生成中文注释</label>
+            <label class="checkbox"><input type="checkbox" id="encapsulateParams" checked> 参数与 DTO 封装</label>
+            <label class="checkbox"><input type="checkbox" id="enableVerify" checked> 三层准确性校验（编译 + 语义 + 回环）</label>
+        </div>
+
+        <div class="action-bar">
+            <button id="convertBtn" class="btn btn-primary">转换并校验 (Ctrl + Enter)</button>
+            <button id="parseBtn" class="btn btn-secondary">仅解析结构</button>
+            <button id="clearBtn" class="btn btn-ghost">清空</button>
+        </div>
+
+        <div id="errorBanner" class="error-banner hidden"></div>
+    </section>
+
+    <section class="panel output-panel">
+        <div class="tabs">
+            <button class="tab active" data-tab="code">生成代码</button>
+            <button class="tab" data-tab="verify">校验报告 <span id="verifyPill" class="pill hidden"></span></button>
+            <button class="tab" data-tab="ir">解析中间结构 (IR)</button>
+            <button class="tab" data-tab="docs">支持语法与校验说明</button>
+        </div>
+
+        <!-- Tab 1: Generated Code -->
+        <div id="tab-code" class="tab-content active">
+            <div class="code-toolbar">
+                <div class="file-tabs" id="fileTabs"></div>
+                <div class="code-actions">
+                    <button id="copyBtn" class="btn btn-sm btn-secondary" disabled>复制代码</button>
+                    <button id="downloadBtn" class="btn btn-sm btn-secondary" disabled>下载 .java</button>
+                </div>
+            </div>
+            <div id="depsBox" class="deps-box hidden"></div>
+            <pre class="code-viewer"><code id="codeOutput">// 点击“转换并校验”后将在此展示生成的 Java 接口代码与 DTO 封装文件</code></pre>
+        </div>
+
+        <!-- Tab 2: Verification Report -->
+        <div id="tab-verify" class="tab-content">
+            <div id="verifySummary" class="verify-summary">
+                <p class="empty-hint">尚未执行校验。勾选“三层准确性校验”并点击转换即可查看实时编译、语义比对与本地回环抓包报告。</p>
+            </div>
+            <div id="verifyList" class="verify-list"></div>
+        </div>
+
+        <!-- Tab 3: Parsed IR -->
+        <div id="tab-ir" class="tab-content">
+            <div id="irBadges" class="ir-badges"></div>
+            <pre class="code-viewer"><code id="irOutput">// 解析后的 CurlRequestSpec 结构化 JSON 将展示在此</code></pre>
+        </div>
+
+        <!-- Tab 4: Docs -->
+        <div id="tab-docs" class="tab-content">
+            <div id="docsContent" class="docs-content">正在加载能力清单...</div>
+        </div>
+    </section>
+</main>
+
+<script src="/app.js"></script>
+</body>
+</html>

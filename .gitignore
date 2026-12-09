@@ -1,0 +1,10 @@
+.gradle/
+build/
+out/
+!gradle/wrapper/gradle-wrapper.jar
+.idea/workspace.xml
+.idea/usage.statistics.xml
+.idea/shelf/
+.idea/
+*.log
+.DS_Store

@@ -1,0 +1,14 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: curl2java
+  jackson:
+    serialization:
+      indent-output: false
+    default-property-inclusion: non_null
+
+logging:
+  level:
+    com.curl2java: INFO
